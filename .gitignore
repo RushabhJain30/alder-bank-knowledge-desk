@@ -1,0 +1,17 @@
+project_architecture.txt
+
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+target/
+checks/.local/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+pgdata/

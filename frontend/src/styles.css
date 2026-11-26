@@ -1,0 +1,74 @@
+﻿:root {
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #202a31;
+  background: #f5f6f7;
+  color-scheme: light;
+  --accent: #1b5d50;
+  --accent-light: #e9f2ef;
+  --muted: #51606a;
+  --line: #d8dfe3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+button:disabled { cursor: default; opacity: .58; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent); text-underline-offset: .2em; }
+header { background: white; border-bottom: 1px solid var(--line); }
+
+.nav, main { max-width: 1160px; margin: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+.nav, .toolbar, .preview-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; }
+.nav { min-height: 64px; padding-block: .65rem; }
+.brand { font-size: 1.05rem; margin: 0; }
+.brand span { margin-left: .45rem; padding-left: .65rem; border-left: 1px solid var(--line); font-weight: 500; }
+.identity, .field { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .65rem; color: var(--muted); font-size: .875rem; }
+select, button { border: 1px solid #aab7be; border-radius: 5px; background: white; color: #202a31; padding: .4rem .6rem; }
+select { max-width: 100%; }
+
+main { padding-top: clamp(1rem, 4vw, 2.5rem); }
+.workspace, .card, .notice, .preview { background: white; border: 1px solid var(--line); border-radius: 8px; }
+.workspace { padding: clamp(.85rem, 3vw, 1.5rem); }
+.tabs { display: flex; gap: 1rem; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--muted); padding: .4rem .25rem; font-weight: 600; }
+.tabs button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+
+.query { display: flex; align-items: center; gap: .65rem; margin: .9rem 0; padding: .3rem; border: 1px solid #87959e; border-radius: 6px; }
+.query:focus-within { outline: 2px solid var(--accent); }
+.query input { min-width: 0; flex: 1; padding: .55rem .15rem; border: 0; color: inherit; }
+.query input:focus { outline: none; }
+.search-icon { width: 14px; height: 14px; flex: none; margin: 0 .2rem 0 .65rem; border: 2px solid var(--muted); border-radius: 50%; position: relative; }
+.search-icon::after { content: ""; position: absolute; width: 6px; height: 2px; right: -5px; bottom: -3px; background: var(--muted); transform: rotate(45deg); }
+.primary { background: var(--accent); color: white; border-color: var(--accent); padding: .55rem 1rem; font-weight: 650; }
+.example { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .65rem; margin-top: 1rem; font-size: .875rem; }
+.example span, .count, .meta, footer, .muted { color: var(--muted); }
+.example button { border: 0; padding: 0; text-align: left; color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+
+.columns { display: grid; gap: 1rem; margin-top: 1.5rem; align-items: start; grid-template-columns: minmax(0, 1fr); }
+.columns:has(.preview) { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+.card, .notice, .preview { padding: 1rem 1.15rem; overflow-wrap: anywhere; }
+.card + .card { margin-top: .65rem; }
+h2 { font-size: 1.075rem; margin: 0 0 .65rem; }
+h3 { font-size: 1.04rem; margin: 0; }
+.card p, .preview p { margin: .5rem 0 0; }
+.card p:first-child, .preview-heading h2 { margin: 0; }
+.preview-heading { margin-bottom: .75rem; }
+.meta { display: flex; flex-wrap: wrap; column-gap: .55rem; }
+.meta span + span::before { content: "·"; margin-right: .55rem; color: var(--muted); }
+.meta, .count, .preview button { font-size: .875rem; }
+.count { margin: 0 0 .5rem; }
+.current { color: var(--accent); }
+mark { background: var(--accent-light); color: inherit; }
+.preview mark { box-shadow: -.2rem 0 var(--accent); padding-left: .2rem; box-decoration-break: clone; }
+.citation { font-weight: 600; font-size: .875rem; }
+.claim + .claim { margin-top: .85rem; }
+.error { border-left: 3px solid #596871; }
+footer { margin: 1.5rem 0; font-size: .8rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .columns:has(.preview) { grid-template-columns: minmax(0, 1fr); }
+  .preview { grid-row: 1; }
+  .primary { padding-inline: .65rem; }
+}

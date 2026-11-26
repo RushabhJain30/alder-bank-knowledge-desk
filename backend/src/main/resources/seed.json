@@ -1,0 +1,82 @@
+[
+  {
+    "id": "leave-2026",
+    "title": "Annual Leave Policy",
+    "department": "People",
+    "audience": "All",
+    "published": "2026-01-01",
+    "current": true,
+    "passages": [
+      "The annual leave allowance is 24 working days per calendar year for full-time Alder Bank employees. Unused annual leave may carry over up to five working days into the next calendar year.",
+      "Request annual leave in the People Portal at least ten working days before your proposed start date. Your manager approves the request."
+    ]
+  },
+  {
+    "id": "leave-2024",
+    "title": "Annual Leave Policy · 2024 archive",
+    "department": "People",
+    "audience": "All",
+    "published": "2024-01-01",
+    "current": false,
+    "passages": [
+      "The 2024 annual leave allowance was 20 working days per calendar year. This policy was superseded by the 2026 Annual Leave Policy."
+    ]
+  },
+  {
+    "id": "vpn-guide",
+    "title": "VPN Access Runbook",
+    "department": "Technology",
+    "audience": "All",
+    "published": "2026-03-14",
+    "current": true,
+    "passages": [
+      "To reset your VPN connection, restart the Alder Connect client and sign in with your bank account and registered security key.",
+      "If VPN access remains unavailable, open a Service Desk ticket with the connection error code."
+    ]
+  },
+  {
+    "id": "onboarding",
+    "title": "Employee Onboarding Guide",
+    "department": "People",
+    "audience": "All",
+    "published": "2026-02-10",
+    "current": true,
+    "passages": [
+      "New employees collect their laptop and security key from the Service Desk on their first day. Complete mandatory training within 15 working days."
+    ]
+  },
+  {
+    "id": "wire-cutoff",
+    "title": "Wire Transfer Cutoff Guide",
+    "department": "Payments",
+    "audience": "Payments",
+    "published": "2026-05-18",
+    "current": true,
+    "passages": [
+      "The domestic wire transfer cutoff is 4:30 p.m. Eastern Time on business days. Operations queues wires accepted after cutoff for the next business day.",
+      "Payments Operations reviews the outbound wire queue at 4:45 p.m. Eastern Time on business days."
+    ]
+  },
+  {
+    "id": "payments-overview",
+    "title": "Payments Service Directory",
+    "department": "Payments",
+    "audience": "All",
+    "published": "2026-02-12",
+    "current": true,
+    "passages": [
+      "For questions about card payments or direct deposits, use the Payments Operations queue in the Service Desk."
+    ]
+  },
+  {
+    "id": "case-review",
+    "title": "Employee Case Review Guide",
+    "department": "People",
+    "audience": "People",
+    "published": "2026-06-01",
+    "current": true,
+    "passages": [
+      "A People case review requires approval from two People team reviewers before the case is closed."
+    ]
+  }
+]

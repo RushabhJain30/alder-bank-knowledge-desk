@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: enterprise
+      POSTGRES_INITDB_ARGS: --encoding=UTF8
+      POSTGRES_USER: enterprise
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-demo-db}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U enterprise -d enterprise"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - database:/var/lib/postgresql/data
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/enterprise
+      SPRING_DATASOURCE_USERNAME: enterprise
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-local-demo-db}
+      AGENT_URL: http://agent:8000
+      AGENT_KEY: ${AGENT_KEY:-local-demo-service}
+  agent:
+    build: ./agent
+    environment:
+      BACKEND_URL: http://backend:8080
+      AGENT_KEY: ${AGENT_KEY:-local-demo-service}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+      - agent
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:80"
+volumes:
+  database:

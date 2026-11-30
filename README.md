@@ -1,24 +1,24 @@
 # Alder Bank Knowledge Desk
 
-A portfolio project that models an internal knowledge desk for a fictional bank. Employees can search policies, runbooks, and payments guides or ask a question and open the passage behind each claim.
+An internal knowledge desk for a fictional bank. Employees search policies, runbooks and payments guides, or ask a question and get an answer that cites the exact passage it came from. What each person can see depends on their role, and the check happens in SQL, not in the UI. All data is synthetic.
 
 ![Noah's answer about the wire transfer cutoff with the cited policy passage open](docs/knowledge-desk.png)
 
 ## Run locally
 
-From the repository root, use Docker with Compose and Linux containers. On Windows, run Docker Desktop and open PowerShell. The smoke checks also require Python 3.
+You need Docker with Compose v2. The smoke checks also need Python 3. These commands work in any shell.
 
-```powershell
+```bash
 docker compose up --build
 ```
 
-Open http://localhost:8080 once Spring Boot finishes starting. Choose **Maya Chen · People** or **Noah Patel · Payments**. Select **Ask → Demo excerpts** for a key-free demo. In another PowerShell window, run the stack checks.
+Open http://localhost:8080 once Spring Boot finishes starting. Choose **Maya Chen · People** or **Noah Patel · Payments**. Select **Ask → Demo excerpts** for a demo that needs no API key. In another terminal, run the stack checks:
 
-```powershell
-python .\checks\smoke.py
+```bash
+python checks/smoke.py
 ```
 
-Use `docker compose down` to stop the stack. The database volume survives a normal shutdown.
+`docker compose down` stops the stack and keeps the database volume. Add `-v` to wipe it.
 
 ### Answer modes
 
@@ -28,8 +28,8 @@ Use `docker compose down` to stop the stack. The database volume survives a norm
 
 Copy the sample configuration and edit `.env` locally. Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL` to a model that supports function calling and JSON output. Run `docker compose up -d` to apply the configuration and choose **Live AI** in Ask. Live mode sends the question and retrieved synthetic passages to the configured OpenAI model.
 
-```powershell
-Copy-Item .env.example .env
+```bash
+cp .env.example .env
 ```
 
 See [Chat Completions](https://platform.openai.com/docs/api-reference/chat/create) for the provider contract.

@@ -83,7 +83,7 @@ class Api {
         sessions.require(token);
         validate(body.query(), body.department());
         if (!"demo".equals(body.mode()) && !"live".equals(body.mode())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "mode must be \"demo\" or \"live\".");
         }
         try {
             return agent.post().uri("/answer")
@@ -99,9 +99,11 @@ class Api {
     }
 
     private void validate(String query, String department) {
-        if (query == null || query.isBlank() || query.length() > 300 ||
-                department == null || !DEPARTMENTS.contains(department)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        if (query == null || query.isBlank() || query.length() > 300) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Query must be 1 to 300 characters.");
+        }
+        if (department == null || !DEPARTMENTS.contains(department)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown department.");
         }
     }
 }

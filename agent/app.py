@@ -48,25 +48,42 @@ def cited(text, hit):
             ("id", "title", "passageId", "excerpt")}}
 
 
-# Exact demo intents map to search terms. All answer text comes from the database.
-DEMO_TERMS = {
-    "a customer requested a wire transfer after today s cutoff what should i tell them":
-        "domestic wire transfer cutoff",
-    "what is the annual leave allowance": "annual leave allowance",
-    "what is the domestic wire transfer cutoff": "domestic wire transfer cutoff",
-    "how do i reset vpn access": "reset vpn",
-    "who approves an employee case review": "case review requires approval",
-}
+# Demo mode needs no model. It drops filler words from the question, then searches
+# progressively shorter phrases until one matches. The answer text is always a
+# passage copied verbatim from the database, never generated.
+STOPWORDS = frozenset("""
+a an and are as at be been but by can could did do does for from had has have how i if in into
+is it its me my of on or our s should so than that the their them then there these they this
+to us was we were what when where which who whom why will with would you your tell please
+today after before about
+""".split())
+MAX_DEMO_SEARCHES = 10
+
+
+def keywords(question):
+    """Content words from a question, in their original order."""
+    return [word for word in re.findall(r"[a-z0-9]+", question.lower()) if word not in STOPWORDS]
+
+
+def demo_queries(question):
+    """Candidate search phrases, longest first: the whole keyword list, then every
+    shorter run of consecutive words down to two (or the single word if only one)."""
+    words = keywords(question)
+    if not words:
+        return []
+    smallest = 1 if len(words) == 1 else 2
+    queries = []
+    for size in range(len(words), smallest - 1, -1):
+        for start in range(len(words) - size + 1):
+            queries.append(" ".join(words[start:start + size]))
+    return queries[:MAX_DEMO_SEARCHES]
 
 
 async def demo(question, search):
-    normalized = " ".join(re.findall(r"[a-z0-9]+", question.lower()))
-    query = DEMO_TERMS.get(normalized, question)
-    hits = await search(query)
-    if hits and (normalized in DEMO_TERMS or "?" not in question and
-                 len(normalized.split()) <= 4 and
-                 not re.match(r"^(what|who|when|where|why|how|is|does|do)\b", normalized)):
-        return [cited(hits[0]["excerpt"], hits[0])]
+    for query in demo_queries(question):
+        hits = await search(query)
+        if hits:
+            return [cited(hits[0]["excerpt"], hits[0])]
     return []
 
 

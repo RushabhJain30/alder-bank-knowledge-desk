@@ -22,7 +22,7 @@ python checks/smoke.py
 
 ### Answer modes
 
-**Demo excerpts** runs a permission-filtered search for a supported example question or short keyword topic. It returns the best matching current passage verbatim and needs no API key. Questions outside the demo's supported patterns may return insufficient information.
+**Demo excerpts** works for any question and needs no API key. It drops filler words, then searches progressively shorter phrases (for example `customer requested wire transfer cutoff`, then `wire transfer cutoff`) with the employee's own permissions, and returns the first matching current passage verbatim. It never writes text of its own, so it can quote a passage but cannot reason across several. If nothing matches, it says there is insufficient information.
 
 **Live AI** uses the configured OpenAI model to choose search terms and compose an answer. It can make up to three searches, using the same employee permissions and department filter. The agent verifies the passage ID and the model's supporting quote against retrieved text.
 

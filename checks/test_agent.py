@@ -5,7 +5,7 @@ import unittest
 
 import httpx
 
-from app import Search, live, validate_claims
+from app import Search, demo, demo_queries, keywords, live, validate_claims
 
 
 HIT = {
@@ -98,6 +98,52 @@ class LiveToolTests(unittest.TestCase):
             with self.subTest(passage_id=passage_id, quote=quote):
                 output = json.dumps({"claims": [{"text": "Leave allowance", "passageId": passage_id, "quote": quote}]})
                 self.assertEqual(validate_claims(output, passages), [])
+
+
+WIRE_HIT = {
+    "id": "wire-cutoff", "passageId": "wire-cutoff-1", "title": "Wire Transfer Cutoff Guide",
+    "current": True, "excerpt": "The domestic wire transfer cutoff is 4:30 p.m. Eastern Time.",
+}
+
+
+class DemoModeTests(unittest.TestCase):
+    def test_keywords_drop_filler_words(self):
+        self.assertEqual(keywords("What is the annual leave allowance?"),
+                         ["annual", "leave", "allowance"])
+        self.assertEqual(keywords("How do I reset VPN access?"), ["reset", "vpn", "access"])
+
+    def test_queries_run_from_longest_to_shortest(self):
+        self.assertEqual(demo_queries("annual leave allowance"),
+                         ["annual leave allowance", "annual leave", "leave allowance"])
+        self.assertEqual(demo_queries("payroll"), ["payroll"])
+        self.assertEqual(demo_queries("What is the?"), [])
+
+    def run_demo(self, question, matching_query):
+        asked = []
+
+        async def fake_search(query):
+            asked.append(query)
+            return [WIRE_HIT] if query == matching_query else []
+
+        return asyncio.run(demo(question, fake_search)), asked
+
+    def test_any_phrasing_finds_the_passage_and_stops_at_first_hit(self):
+        claims, asked = self.run_demo(
+            "A customer requested a wire transfer after today's cutoff. What should I tell them?",
+            "wire transfer cutoff")
+        self.assertEqual(claims[0]["text"], WIRE_HIT["excerpt"])
+        self.assertEqual(claims[0]["source"]["passageId"], "wire-cutoff-1")
+        self.assertEqual(asked[-1], "wire transfer cutoff")
+        self.assertEqual(asked[0], "customer requested wire transfer cutoff")
+
+    def test_no_match_gives_no_answer(self):
+        claims, asked = self.run_demo("What is the cafeteria schedule?", "nothing matches this")
+        self.assertEqual(claims, [])
+        self.assertEqual(asked, ["cafeteria schedule"])
+
+    def test_search_count_is_bounded(self):
+        _, asked = self.run_demo(" ".join(f"word{i}" for i in range(30)), "never")
+        self.assertLessEqual(len(asked), 10)
 
 
 if __name__ == "__main__":

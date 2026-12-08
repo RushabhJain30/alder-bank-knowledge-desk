@@ -69,3 +69,4 @@ Search uses PostgreSQL English stemming and ranks current documents first, follo
 4. **45–60 seconds.** Switch to Maya with the source open. The same link now shows that the source is unavailable for this employee.
 
 GitHub Actions builds the Compose stack and runs the HTTP smoke checks. See the [study guide](STUDY_GUIDE.md) for the request trace and exercises.
+Working needs more Perfection.
